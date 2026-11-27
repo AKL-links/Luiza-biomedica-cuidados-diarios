@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4e8df">
+
+<title>Luiza | Seu cuidado diário</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    color: #654d43;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #e5bcb0,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            #dec4ad,
+            transparent 50%
+        ),
+        #f8f1eb;
+}
+
+main {
+    max-width: 440px;
+    margin: auto;
+    text-align: center;
+    animation: entrada .9s ease;
+}
+
+/* IDENTIDADE VISUAL */
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: normal;
+    color: #a77d5c;
+    letter-spacing: 5px;
+    margin: 15px 0 5px;
+}
+
+.especialidade {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #947263;
+}
+
+.linha {
+    width: 90px;
+    height: 1px;
+    margin: 25px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b58b65,
+        transparent
+    );
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.descricao {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #947263;
+}
+
+/* CARTÕES */
+
+.card {
+    position: relative;
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 25px;
+    border: 1px solid #c7a18b70;
+    background: #ffffff85;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px #946d5015;
+}
+
+.localizacao {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #947263;
+    text-transform: uppercase;
+}
+
+.clima {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.icone-clima {
+    font-size: 58px;
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+.temperatura {
+    font-family: Georgia, serif;
+    font-size: 54px;
+    color: #8d6856;
+}
+
+.condicao {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.dados {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #d9bca980;
+    padding-top: 18px;
+}
+
+.dados small {
+    display: block;
+    font-size: 11px;
+    color: #947263;
+    margin-bottom: 7px;
+}
+
+.dados strong {
+    font-size: 18px;
+}
+
+/* DICA DIÁRIA */
+
+.dica {
+    background: linear-gradient(
+        135deg,
+        #fff8f2,
+        #edd6ca
+    );
+}
+
+.etiqueta {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a77d5c;
+}
+
+.dica h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.dica p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.detalhe {
+    font-size: 11px;
+    color: #947263;
+    line-height: 1.6;
+}
+
+/* BOTÃO */
+
+.botao {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-top: 22px;
+    border: 1px solid #b68c75;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #b68c75,
+        #946b57
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.botao:active {
+    transform: scale(.97);
+}
+
+.botao:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.atualizacao {
+    font-size: 11px;
+    color: #947263;
+    margin-top: 15px;
+}
+
+/* RODAPÉ */
+
+footer {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #947263;
+    line-height: 1.8;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+    <div class="logo">Luiza</div>
+
+    <div class="especialidade">
+        BIOMEDICINA ESTÉTICA
+    </div>
+
+    <div class="linha"></div>
+
+    <h1 id="saudacao">Olá!</h1>
+
+    <p class="descricao">
+        Sua beleza merece cuidado todos os dias.
+        <br>
+        Confira as condições de hoje.
+    </p>
+
+    <!-- INFORMAÇÕES DO CLIMA -->
+
+    <section class="card">
+
+        <div class="localizacao">
+            📍 Novo Hamburgo - RS
+        </div>
+
+        <div class="clima">
+
+            <div
+                class="icone-clima"
+                id="icone">
+                ⛅
+            </div>
+
+            <div
+                class="temperatura"
+                id="temperatura">
+                --°
+            </div>
+
+        </div>
+
+        <div
+            class="condicao"
+            id="condicao"
+            aria-live="polite">
+            Consultando previsão...
+        </div>
+
+        <div class="dados">
+
+            <div>
+
+                <small>UMIDADE</small>
+
+                <strong id="umidade">--%</strong>
+
+            </div>
+
+            <div>
+
+                <small>VENTO</small>
+
+                <strong id="vento">-- km/h</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DICA PERSONALIZADA -->
+
+    <section class="card dica">
+
+        <div class="etiqueta">
+            ✦ SEU CUIDADO DIÁRIO ✦
+        </div>
+
+        <h2 id="tituloDica">
+            Cuide de você
+        </h2>
+
+        <p id="mensagemDica">
+
+            Reserve um momento do seu dia
+            para cuidar da sua pele.
+
+        </p>
+
+        <div class="detalhe">
+
+            Orientações gerais de autocuidado.
+            Não substituem uma avaliação profissional.
+
+        </div>
+
+    </section>
+
+    <button
+        class="botao"
+        id="atualizar"
+        type="button">
+
+        ↻ Atualizar informações
+
+    </button>
+
+    <div
+        class="atualizacao"
+        id="atualizacao"
+        aria-live="polite">
+
+        Dados meteorológicos: MET Norway
+
+    </div>
+
+    <footer>
+
+        DESENVOLVIDO POR
+        <br>
+
+        <strong>AKL TECNOLOGIA</strong>
+
+    </footer>
+
+</main>
+
+<script>
+
+/* LOCALIZAÇÃO: NOVO HAMBURGO */
+
+const latitude = -29.68;
+const longitude = -51.13;
+
+/* SAUDAÇÃO AUTOMÁTICA */
+
+function atualizarSaudacao() {
+
+    const hora = Number(
+        new Intl.DateTimeFormat("pt-BR", {
+            timeZone: "America/Sao_Paulo",
+            hour: "2-digit",
+            hourCycle: "h23"
+        }).format(new Date())
+    );
+
+    let saudacao;
+
+    if (hora >= 5 && hora < 12) {
+
+        saudacao = "Bom dia!";
+
+    } else if (hora >= 12 && hora < 18) {
+
+        saudacao = "Boa tarde!";
+
+    } else {
+
+        saudacao = "Boa noite!";
+
+    }
+
+    document.getElementById(
+        "saudacao"
+    ).textContent = saudacao;
+
+}
+
+/* IDENTIFICAR CONDIÇÃO CLIMÁTICA */
+
+function identificarClima(codigo) {
+
+    if (codigo.includes("thunder")) {
+
+        return ["⛈️", "Possibilidade de trovoadas"];
+
+    }
+
+    if (
+        codigo.includes("rain") ||
+        codigo.includes("sleet")
+    ) {
+
+        return ["🌧️", "Tempo chuvoso"];
+
+    }
+
+    if (codigo.includes("snow")) {
+
+        return ["❄️", "Possibilidade de neve"];
+
+    }
+
+    if (codigo.includes("fog")) {
+
+        return ["🌫️", "Neblina"];
+
+    }
+
+    if (codigo.includes("clearsky")) {
+
+        if (codigo.includes("night")) {
+
+            return ["🌙", "Céu limpo"];
+
+        }
+
+        return ["☀️", "Tempo ensolarado"];
+
+    }
+
+    if (
+        codigo.includes("partlycloudy") ||
+        codigo.includes("fair")
+    ) {
+
+        return ["⛅", "Parcialmente nublado"];
+
+    }
+
+    if (codigo.includes("cloudy")) {
+
+        return ["☁️", "Tempo nublado"];
+
+    }
+
+    return ["🌡️", "Condição não informada"];
+
+}
+
+/* ESCOLHER DICA CONFORME O CLIMA */
+
+function gerarDica(temperatura, umidade, codigo) {
+
+    let titulo;
+    let mensagem;
+
+    if (temperatura >= 30) {
+
+        titulo = "Cuidado com o calor";
+
+        mensagem =
+            "Nos dias mais quentes, lembre-se " +
+            "de beber água, proteger a pele do sol " +
+            "e reaplicar o protetor solar conforme " +
+            "as orientações do produto.";
+
+    } else if (umidade < 45) {
+
+        titulo = "Atenção à hidratação";
+
+        mensagem =
+            "O ar mais seco pode favorecer o " +
+            "ressecamento da pele. Utilize um " +
+            "hidratante adequado ao seu tipo de pele.";
+
+    } else if (temperatura <= 15) {
+
+        titulo = "Proteção nos dias frios";
+
+        mensagem =
+            "Evite banhos muito quentes e mantenha " +
+            "a rotina de hidratação da pele. " +
+            "Não esqueça da proteção solar.";
+
+    } else if (codigo.includes("rain")) {
+
+        titulo = "Cuidado mesmo na chuva";
+
+        mensagem =
+            "Mesmo nos dias chuvosos, mantenha " +
+            "sua rotina de limpeza suave, " +
+            "hidratação e proteção solar.";
+
+    } else if (codigo.includes("clearsky")) {
+
+        titulo = "Proteja sua beleza";
+
+        mensagem =
+            "Aproveite o dia sem esquecer " +
+            "do protetor solar de amplo espectro " +
+            "e da hidratação.";
+
+    } else {
+
+        titulo = "Beleza em equilíbrio";
+
+        mensagem =
+            "Uma rotina consistente de limpeza suave, " +
+            "hidratação e proteção solar ajuda " +
+            "a manter a saúde da sua pele.";
+
+    }
+
+    document.getElementById(
+        "tituloDica"
+    ).textContent = titulo;
+
+    document.getElementById(
+        "mensagemDica"
+    ).textContent = mensagem;
+
+}
+
+/* CONSULTAR API METEOROLÓGICA */
+
+async function carregarClima() {
+
+    const botao = document.getElementById("atualizar");
+
+    botao.disabled = true;
+    botao.textContent = "Atualizando...";
+
+    atualizarSaudacao();
+
+    try {
+
+        const url =
+            "https://api.met.no/weatherapi/" +
+            "locationforecast/2.0/compact" +
+            "?lat=" + latitude +
+            "&lon=" + longitude;
+
+        const resposta = await fetch(url);
+
+        if (!resposta.ok) {
+
+            throw new Error("Falha na consulta");
+
+        }
+
+        const dados = await resposta.json();
+
+        const previsao =
+            dados.properties.timeseries[0];
+
+        const detalhes =
+            previsao.data.instant.details;
+
+        const temperatura =
+            detalhes.air_temperature;
+
+        const umidade =
+            detalhes.relative_humidity;
+
+        const vento =
+            detalhes.wind_speed * 3.6;
+
+        const codigo =
+            previsao.data.next_1_hours?.summary
+                ?.symbol_code ||
+            previsao.data.next_6_hours?.summary
+                ?.symbol_code ||
+            "";
+
+        const clima = identificarClima(codigo);
+
+        document.getElementById(
+            "temperatura"
+        ).textContent =
+            Math.round(temperatura) + "°C";
+
+        document.getElementById(
+            "umidade"
+        ).textContent =
+            Math.round(umidade) + "%";
+
+        document.getElementById(
+            "vento"
+        ).textContent =
+            Math.round(vento) + " km/h";
+
+        document.getElementById(
+            "icone"
+        ).textContent = clima[0];
+
+        document.getElementById(
+            "condicao"
+        ).textContent = clima[1];
+
+        gerarDica(
+            temperatura,
+            umidade,
+            codigo
+        );
+
+        const horario = new Date().toLocaleTimeString(
+            "pt-BR",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "America/Sao_Paulo"
+            }
+        );
+
+        document.getElementById(
+            "atualizacao"
+        ).textContent =
+            "Consultado às " + horario +
+            " • Previsão MET Norway";
+
+    } catch (erro) {
+
+        document.getElementById(
+            "temperatura"
+        ).textContent = "--°";
+
+        document.getElementById(
+            "umidade"
+        ).textContent = "--%";
+
+        document.getElementById(
+            "vento"
+        ).textContent = "-- km/h";
+
+        document.getElementById(
+            "icone"
+        ).textContent = "🌡️";
+
+        document.getElementById(
+            "condicao"
+        ).textContent =
+            "Clima temporariamente indisponível";
+
+        document.getElementById(
+            "tituloDica"
+        ).textContent =
+            "Cuide de você";
+
+        document.getElementById(
+            "mensagemDica"
+        ).textContent =
+            "Mantenha sua rotina de hidratação " +
+            "e proteção solar diariamente.";
+
+        document.getElementById(
+            "atualizacao"
+        ).textContent =
+            "Não foi possível consultar a previsão.";
+
+    } finally {
+
+        botao.disabled = false;
+        botao.textContent = "↻ Atualizar informações";
+
+    }
+
+}
+
+/* INICIAR PÁGINA */
+
+document.getElementById(
+    "atualizar"
+).addEventListener("click", carregarClima);
+
+atualizarSaudacao();
+carregarClima();
+
+</script>
+
+</body>
+</html>
