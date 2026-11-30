@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5ebdd">
+
+<title>Luiza | Seu cuidado diário</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    color: #654d43;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #d9809f,
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            #e9a1b6,
+            transparent 68%
+        ),
+        #f9e5e9;
+}
+
+main {
+    max-width: 440px;
+    margin: auto;
+    text-align: center;
+    animation: entrada .9s ease;
+}
+
+/* IDENTIDADE VISUAL */
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: normal;
+    color: #a77d5c;
+    letter-spacing: 5px;
+    margin: 15px 0 5px;
+}
+
+.especialidade {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #947263;
+}
+
+.linha {
+    width: 90px;
+    height: 1px;
+    margin: 25px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b58b65,
+        transparent
+    );
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.descricao {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #947263;
+}
+
+/* CARTÕES */
+
+.card {
+    position: relative;
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 25px;
+    border: 1px solid #c7a18b70;
+    background: #ffffff85;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px #946d5015;
+}
+
+.localizacao {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #947263;
+    text-transform: uppercase;
+}
+
+.clima {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.icone-clima {
+    font-size: 58px;
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+.temperatura {
+    font-family: Georgia, serif;
+    font-size: 54px;
+    color: #8d6856;
+}
+
+.condicao {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.dados {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #d9bca980;
+    padding-top: 18px;
+}
+
+.dados small {
+    display: block;
+    font-size: 11px;
+    color: #947263;
+    margin-bottom: 7px;
+}
+
+.dados strong {
+    font-size: 18px;
+}
+
+/* DICA DIÁRIA */
+
+.dica {
+    background: linear-gradient(
+        135deg,
+        #fff8f2,
+        #edd6ca
+    );
+}
+
+.etiqueta {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a77d5c;
+}
+
+.dica h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.dica p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.detalhe {
+    font-size: 11px;
+    color: #947263;
+    line-height: 1.6;
+}
+
+/* BOTÃO */
+
+.botao {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-top: 22px;
+    border: 1px solid #b68c75;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        #b68c75,
+        #946b57
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.botao:active {
+    transform: scale(.97);
+}
+
+.botao:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.atualizacao {
+    font-size: 11px;
+    color: #947263;
+    margin-top: 15px;
+}
+
+/* RODAPÉ */
+
+footer {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #947263;
+    line-height: 1.8;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+body { overflow-x: hidden; }
+main { position: relative; z-index: 1; }
+.decoracao { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.decoracao svg { position: absolute; width: 54px; height: 88px; opacity: .52; filter: drop-shadow(0 3px 4px #946b5730); animation: passeio 8s ease-in-out infinite alternate; }
+.decoracao svg:nth-child(even) { opacity: .68; animation-duration: 7s; }
+@keyframes passeio { 0% { transform: translate(-5px,-25px) rotate(-24deg); } 50% { transform: translate(8px,5px) rotate(5deg); } 100% { transform: translate(-3px,35px) rotate(25deg); } }
+.redes { display: grid; gap: 12px; margin-top: 24px; }
+.rede { display:flex; align-items:center; justify-content:center; gap:12px; padding:16px; border-radius:18px; color:white; text-decoration:none; font-weight:bold; font-size:15px; box-shadow:0 6px 18px #946d5020; }
+.rede svg { width:24px; height:24px; fill:currentColor; }
+.instagram { background:linear-gradient(120deg,#a77d75,#a85e77,#98618a); }
+.whatsapp { background:linear-gradient(120deg,#548b72,#39775e); }
+.rede:active { transform:scale(.97); }
+
+
+/* V5 — identidade editorial */
+body{padding:22px 16px 30px;color:#652d45;background:radial-gradient(ellipse at 95% 5%,#d64f87 0%,transparent 55%),radial-gradient(ellipse at 0% 85%,#e46d9c 0%,transparent 60%),linear-gradient(145deg,#f7c4d7,#fce9ef 48%,#ed91b5);background-attachment:fixed}
+main{max-width:460px}.hero{position:relative;padding:30px 18px 26px;border:1px solid #fff8;border-radius:32px;background:linear-gradient(145deg,#fff9,#fbe1eb55);box-shadow:0 15px 45px #8c285522;overflow:hidden}.hero:before{content:'';position:absolute;inset:7px;border:1px solid #b88a5555;border-radius:26px;pointer-events:none}.logo{font-size:76px;letter-spacing:1px;font-style:italic;color:#8c365b;margin:4px 0}.especialidade{color:#74344e;letter-spacing:3px}.monograma{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid #b58b59;border-radius:50%;font:italic 29px Georgia;color:#8b5b31;background:#fff7}.linha{margin:18px auto;background:linear-gradient(90deg,transparent,#b58b59,transparent)}h1{font-size:34px;margin:8px 0}.descricao{color:#773e55;margin:8px 0}.data{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#74344e}.card{border:1px solid #fff9;background:#fff9fbea;box-shadow:0 12px 32px #8e315525;border-radius:28px;padding:23px;margin-top:16px}.localizacao{color:#86405d;letter-spacing:1.4px}.temperatura{color:#81324f;font-size:60px}.dados{border-color:#e8bdce}.dados small,.detalhe,.atualizacao{color:#79455b}.dica{background:linear-gradient(145deg,#8d3158,#b34d75);color:#fff5f8;border:1px solid #eab88b;overflow:hidden}.dica .etiqueta{color:#ffe0ae}.dica .detalhe{color:#ffe1ed}.dica h2{font-size:29px}.dica:before{content:'✧';position:absolute;right:12px;top:4px;font-size:55px;color:#ffffff26}.botao{background:#fff6;border:1px solid #a94b70;color:#742d4c;margin-top:14px;padding:13px}.redes{margin-top:12px}.rede{justify-content:flex-start;text-align:left;padding:17px 19px;border:1px solid #ffffff55}.rede span{flex:1}.rede small{display:block;font-size:11px;font-weight:normal;margin-top:4px;opacity:.9}.rede:after{content:'›';font-size:26px}.instagram{background:linear-gradient(120deg,#a13970,#d35b87,#b66a57)}.whatsapp{background:linear-gradient(120deg,#276b56,#3d9875)}.contato{margin-top:27px;font:26px Georgia;color:#702b4b}.subcontato{font-size:13px;color:#74344e}.decoracao svg{width:68px;height:105px;opacity:.8;filter:drop-shadow(0 5px 6px #8b315544)}.decoracao svg:nth-child(even){opacity:.9}.spark{position:absolute;color:#fff8d9;font-size:26px;animation:brilho 4s ease-in-out infinite alternate}@keyframes brilho{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}footer{color:#74344e}.rede:focus-visible,.botao:focus-visible{outline:3px solid #71314d;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#localizar{background:linear-gradient(120deg,#a13970,#8d3158);color:white;border-color:#b58b59} #statusLocal:empty{display:none}
+/* V7 — estética editorial minimalista */
+body{color:#514238;background:radial-gradient(ellipse at 95% 0%,#d8c2a8 0%,transparent 56%),radial-gradient(ellipse at 0% 90%,#e2d2bf 0%,transparent 60%),#f5efe6;background-attachment:fixed;font-family:Arial,sans-serif}
+.hero{border:1px solid #b49b8370;border-radius:18px;background:#fffdf8c9;box-shadow:0 8px 28px #5142380b;padding:28px 18px}.hero:before{border-color:#a88b5838;border-radius:13px}.logo{font-size:68px;color:#514238;font-style:normal;letter-spacing:3px}.monograma{color:#80663e;border-color:#a88b58;background:transparent;width:42px;height:42px}.especialidade,.data,.descricao,.localizacao,.dados small,.detalhe,.atualizacao,.subcontato,footer{color:#756454}.linha{background:linear-gradient(90deg,transparent,#a88b58,transparent)}h1{font-size:31px}.card{background:#fffdf8e8;border:1px solid #b49b8366;border-radius:16px;box-shadow:0 6px 24px #5142380b}.temperatura{color:#514238}.dados{border-color:#d8c9b6}.dica{background:linear-gradient(145deg,#eee4d6,#e1d0bc);color:#514238;border:1px solid #a88b5870}.dica .etiqueta{color:#80663e}.dica .detalhe{color:#6e5b4a}.dica:before{color:#a88b5830}.botao{background:#fffdf8b0;border:1px solid #a88b58;color:#514238;border-radius:10px;font-weight:500}#localizar{background:#655441;color:#fffdf8;border-color:#655441}.contato{color:#514238}.rede{border-radius:12px;box-shadow:none;font-weight:500;border:1px solid #a88b5866}.instagram{background:#f9f4ec;color:#514238}.whatsapp{background:#53695b;color:#fffdf8;border-color:#53695b}.rede:focus-visible,.botao:focus-visible{outline-color:#80663e}.decoracao svg{opacity:.72;filter:none;width:62px;height:96px}.decoracao svg:nth-child(even){opacity:.8}.spark{display:none}
+
+
+/* V8 — bege luminoso, contraste editorial */
+body{color:#392820;background:radial-gradient(ellipse at 95% 0%,#dfc3a0 0%,transparent 58%),radial-gradient(ellipse at 0% 90%,#e2cbb0 0%,transparent 65%),#f5ebdd;background-attachment:fixed;padding:24px 20px 32px}
+.hero{background:linear-gradient(150deg,#fffaf1ed,#f2e2cdd9);border:2px solid #76513c;border-radius:18px;box-shadow:0 9px 25px #39282020;padding:30px 18px}.hero:before{inset:7px;border:1px solid #b28b50;border-radius:12px}.logo{color:#392820;font-size:72px;letter-spacing:2px}.monograma{border:2px solid #b28b50;color:#76513c;background:#fffaf1}.especialidade{color:#76513c;font-weight:700;letter-spacing:2.8px}.linha{height:2px;width:130px;background:linear-gradient(90deg,transparent,#76513c,#b28b50,transparent)}h1{color:#392820}.data,.descricao,.localizacao,.dados small,.atualizacao,.subcontato,footer{color:#624632}.card{border:1.5px solid #96704b;border-radius:16px;background:#fffaf0ed;box-shadow:0 8px 24px #39282018}.localizacao{font-weight:700}.temperatura{color:#392820}.dados{border-top:1.5px solid #b28b50}.dica{background:linear-gradient(145deg,#e8d3b7,#f5ebdd);border:2px solid #76513c;color:#392820}.dica .etiqueta{color:#624632;font-weight:700}.dica .detalhe{color:#624632;border-top:1px solid #b28b50;padding-top:12px}.dica:before{color:#76513c35}.botao{border:1.5px solid #76513c;color:#392820;background:#fffaf1;font-weight:700}#localizar{background:linear-gradient(120deg,#76513c,#493126);color:#fffaf1;border-color:#493126}.contato{color:#392820}.rede{border:1.5px solid #76513c;font-weight:700;box-shadow:0 5px 15px #39282018}.instagram{background:#fffaf1;color:#493126}.whatsapp{background:#385748;color:#fffaf1;border-color:#385748}.decoracao svg,.decoracao svg:nth-child(even){opacity:.95;width:70px;height:106px;filter:drop-shadow(0 3px 3px #39282030)}.decoracao svg:nth-child(odd){left:0!important}.decoracao svg:nth-child(even){left:auto!important;right:0}.decoracao svg g{stroke-width:2.2}.rede:focus-visible,.botao:focus-visible{outline-color:#76513c}
+@media(max-width:500px){.decoracao svg,.decoracao svg:nth-child(even){width:54px;height:84px}.decoracao svg:nth-child(odd){left:-13px!important}.decoracao svg:nth-child(even){right:-13px}.hero{background:linear-gradient(150deg,#fffaf1e8,#f2e2cdd4)}.card{background:#fffaf0e0}.dica{background:linear-gradient(145deg,#e8d3b7f2,#f5ebdded)}}
+
+</style>
+
+</head>
+
+<body>
+<div class="decoracao" aria-hidden="true"><svg viewBox="0 0 48 70" style="left:5%;top:8%;animation-delay:-0.0s"><rect x="14" y="34" width="20" height="31" rx="3" fill="#76513c"/><rect x="16" y="27" width="16" height="12" rx="2" fill="#b28b50"/><path d="M19 28V10Q19 4 29 2L29 28Z" fill="#99504d"/></svg><svg viewBox="0 0 48 70" style="left:82%;top:13%;animation-delay:-1.3s"><g fill="none" stroke="#654735" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8H31M24 8V19M14 19H34M17 19V49H31V19M24 49V66M17 28H23M17 35H23M17 42H23"/><path d="M19 46V30H29V46Z" fill="#c3aa90" stroke="none"/><path d="M24 49V66" stroke="#424750" stroke-width="2"/><path d="M20 22V27" stroke="#fff" stroke-width="2"/></g></svg><svg viewBox="0 0 48 70" style="left:12%;top:38%;animation-delay:-2.6s"><rect x="14" y="34" width="20" height="31" rx="3" fill="#76513c"/><rect x="16" y="27" width="16" height="12" rx="2" fill="#b28b50"/><path d="M19 28V10Q19 4 29 2L29 28Z" fill="#99504d"/></svg><svg viewBox="0 0 48 70" style="left:85%;top:47%;animation-delay:-3.9000000000000004s"><g fill="none" stroke="#654735" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8H31M24 8V19M14 19H34M17 19V49H31V19M24 49V66M17 28H23M17 35H23M17 42H23"/><path d="M19 46V30H29V46Z" fill="#c3aa90" stroke="none"/><path d="M24 49V66" stroke="#424750" stroke-width="2"/><path d="M20 22V27" stroke="#fff" stroke-width="2"/></g></svg><svg viewBox="0 0 48 70" style="left:3%;top:73%;animation-delay:-5.2s"><rect x="14" y="34" width="20" height="31" rx="3" fill="#76513c"/><rect x="16" y="27" width="16" height="12" rx="2" fill="#b28b50"/><path d="M19 28V10Q19 4 29 2L29 28Z" fill="#99504d"/></svg><svg viewBox="0 0 48 70" style="left:81%;top:81%;animation-delay:-6.5s"><g fill="none" stroke="#654735" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8H31M24 8V19M14 19H34M17 19V49H31V19M24 49V66M17 28H23M17 35H23M17 42H23"/><path d="M19 46V30H29V46Z" fill="#c3aa90" stroke="none"/><path d="M24 49V66" stroke="#424750" stroke-width="2"/><path d="M20 22V27" stroke="#fff" stroke-width="2"/></g></svg><svg viewBox="0 0 48 70" style="left:30%;top:2%;animation-delay:-7.800000000000001s"><rect x="14" y="34" width="20" height="31" rx="3" fill="#76513c"/><rect x="16" y="27" width="16" height="12" rx="2" fill="#b28b50"/><path d="M19 28V10Q19 4 29 2L29 28Z" fill="#99504d"/></svg><svg viewBox="0 0 48 70" style="left:69%;top:65%;animation-delay:-9.1s"><g fill="none" stroke="#654735" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8H31M24 8V19M14 19H34M17 19V49H31V19M24 49V66M17 28H23M17 35H23M17 42H23"/><path d="M19 46V30H29V46Z" fill="#c3aa90" stroke="none"/><path d="M24 49V66" stroke="#424750" stroke-width="2"/><path d="M20 22V27" stroke="#fff" stroke-width="2"/></g></svg><span class="spark" style="left:8%;top:22%;animation-delay:-0s">✦</span><span class="spark" style="left:91%;top:34%;animation-delay:-1s">✦</span><span class="spark" style="left:5%;top:58%;animation-delay:-2s">✦</span><span class="spark" style="left:89%;top:70%;animation-delay:-3s">✦</span><span class="spark" style="left:20%;top:90%;animation-delay:-4s">✦</span><span class="spark" style="left:76%;top:6%;animation-delay:-5s">✦</span></div>
+
+<main>
+<header class="hero"><div class="monograma" aria-hidden="true">L</div>
+
+    <div class="logo">Luiza</div>
+
+    <div class="especialidade">
+        BIOMEDICINA ESTÉTICA
+    </div>
+
+    <div class="linha"></div>
+
+    <div class="data" id="dataHoje"></div><h1 id="saudacao">Olá!</h1>
+
+    <p class="descricao">
+        Sua beleza merece cuidado todos os dias.
+        <br>
+        Um pequeno ritual de carinho com você.
+    </p>
+
+    </header>
+<!-- INFORMAÇÕES DO CLIMA -->
+
+    <section class="card">
+
+        <div class="localizacao" id="cidade">
+            📍 Novo Hamburgo - RS
+        </div>
+
+        <div class="clima">
+
+            <div
+                class="icone-clima"
+                id="icone">
+                ⛅
+            </div>
+
+            <div
+                class="temperatura"
+                id="temperatura">
+                --°
+            </div>
+
+        </div>
+
+        <div
+            class="condicao"
+            id="condicao"
+            aria-live="polite">
+            Consultando previsão...
+        </div>
+
+        <div class="dados">
+
+            <div>
+
+                <small>UMIDADE</small>
+
+                <strong id="umidade">--%</strong>
+
+            </div>
+
+            <div>
+
+                <small>VENTO</small>
+
+                <strong id="vento">-- km/h</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DICA PERSONALIZADA -->
+
+    <section class="card dica">
+
+        <div class="etiqueta">
+            ✦ SEU CUIDADO DIÁRIO ✦
+        </div>
+
+        <h2 id="tituloDica">
+            Cuide de você
+        </h2>
+
+        <p id="mensagemDica">
+
+            Reserve um momento do seu dia
+            para cuidar da sua pele.
+
+        </p>
+
+        <div class="detalhe">
+
+            Orientações gerais de autocuidado.
+            Não substituem uma avaliação profissional.
+
+        </div>
+
+    </section>
+
+    <button
+        class="botao"
+        id="atualizar"
+        type="button">
+
+        ↻ Atualizar informações
+
+    </button>
+
+    <button class="botao" id="localizar" type="button">📍 Atualizar localização</button>
+    <div class="atualizacao" id="statusLocal" role="status"></div>
+    <div
+        class="atualizacao"
+        id="atualizacao"
+        aria-live="polite">
+
+        Dados meteorológicos: MET Norway
+
+    </div>
+
+    <div class="contato">Vamos cuidar de você?</div><p class="subcontato">Conheça meu trabalho ou converse comigo.</p><nav class="redes" aria-label="Contato com Luiza">
+<a class="rede instagram" href="https://www.instagram.com/draluizazuchetto/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg><span>Instagram<small>Acompanhe novidades e conteúdos</small></span></a>
+<a class="rede whatsapp" href="https://wa.me/5551999888984" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-2.7.7.7-2.7-.2-.4A8 8 0 1 1 12 20z"/><path d="M8 7c-.4 0-1 .5-1 1.5 0 3.5 4.5 7.5 7.5 7.5 1.1 0 2-.7 2-1.5 0-.3-2.4-1.5-2.7-1.4-.3.1-.8 1-1.1 1-1.2-.3-3.1-2-3.5-3.2-.1-.3.8-.8.8-1.1L9 7.4C8.9 7.1 8.5 7 8 7z"/></svg><span>Agendar pelo WhatsApp<small>Converse diretamente comigo</small></span></a>
+</nav>
+<footer>
+
+        DESENVOLVIDO POR
+        <br>
+
+        <strong>AKL TECNOLOGIA</strong>
+
+    </footer>
+
+</main>
+
+<script>
+
+/* LOCALIZAÇÃO: NOVO HAMBURGO */
+
+let latitude = -29.68;
+let longitude = -51.13;
+
+/* SAUDAÇÃO AUTOMÁTICA */
+
+function atualizarSaudacao() {
+ document.getElementById("dataHoje").textContent = new Intl.DateTimeFormat("pt-BR", {weekday:"long",day:"numeric",month:"long",timeZone:"America/Sao_Paulo"}).format(new Date());
+
+    const hora = Number(
+        new Intl.DateTimeFormat("pt-BR", {
+            timeZone: "America/Sao_Paulo",
+            hour: "2-digit",
+            hourCycle: "h23"
+        }).format(new Date())
+    );
+
+    let saudacao;
+
+    if (hora >= 5 && hora < 12) {
+
+        saudacao = "Bom dia!";
+
+    } else if (hora >= 12 && hora < 18) {
+
+        saudacao = "Boa tarde!";
+
+    } else {
+
+        saudacao = "Boa noite!";
+
+    }
+
+    document.getElementById(
+        "saudacao"
+    ).textContent = saudacao;
+
+}
+
+/* IDENTIFICAR CONDIÇÃO CLIMÁTICA */
+
+function identificarClima(codigo) {
+
+    if (codigo.includes("thunder")) {
+
+        return ["⛈️", "Possibilidade de trovoadas"];
+
+    }
+
+    if (
+        codigo.includes("rain") ||
+        codigo.includes("sleet")
+    ) {
+
+        return ["🌧️", "Tempo chuvoso"];
+
+    }
+
+    if (codigo.includes("snow")) {
+
+        return ["❄️", "Possibilidade de neve"];
+
+    }
+
+    if (codigo.includes("fog")) {
+
+        return ["🌫️", "Neblina"];
+
+    }
+
+    if (codigo.includes("clearsky")) {
+
+        if (codigo.includes("night")) {
+
+            return ["🌙", "Céu limpo"];
+
+        }
+
+        return ["☀️", "Tempo ensolarado"];
+
+    }
+
+    if (
+        codigo.includes("partlycloudy") ||
+        codigo.includes("fair")
+    ) {
+
+        return ["⛅", "Parcialmente nublado"];
+
+    }
+
+    if (codigo.includes("cloudy")) {
+
+        return ["☁️", "Tempo nublado"];
+
+    }
+
+    return ["🌡️", "Condição não informada"];
+
+}
+
+/* ESCOLHER DICA CONFORME O CLIMA */
+
+function gerarDica(temperatura, umidade, codigo) {
+
+    let titulo;
+    let mensagem;
+
+    if (temperatura >= 30) {
+
+        titulo = "Cuidado com o calor";
+
+        mensagem =
+            "Nos dias mais quentes, lembre-se " +
+            "de beber água, proteger a pele do sol " +
+            "e reaplicar o protetor solar conforme " +
+            "as orientações do produto.";
+
+    } else if (umidade < 45) {
+
+        titulo = "Atenção à hidratação";
+
+        mensagem =
+            "O ar mais seco pode favorecer o " +
+            "ressecamento da pele. Utilize um " +
+            "hidratante adequado ao seu tipo de pele.";
+
+    } else if (temperatura <= 15) {
+
+        titulo = "Proteção nos dias frios";
+
+        mensagem =
+            "Evite banhos muito quentes e mantenha " +
+            "a rotina de hidratação da pele. " +
+            "Não esqueça da proteção solar.";
+
+    } else if (codigo.includes("rain")) {
+
+        titulo = "Cuidado mesmo na chuva";
+
+        mensagem =
+            "Mesmo nos dias chuvosos, mantenha " +
+            "sua rotina de limpeza suave, " +
+            "hidratação e proteção solar.";
+
+    } else if (codigo.includes("clearsky")) {
+
+        titulo = "Proteja sua beleza";
+
+        mensagem =
+            "Aproveite o dia sem esquecer " +
+            "do protetor solar de amplo espectro " +
+            "e da hidratação.";
+
+    } else {
+
+        titulo = "Beleza em equilíbrio";
+
+        mensagem =
+            "Uma rotina consistente de limpeza suave, " +
+            "hidratação e proteção solar ajuda " +
+            "a manter a saúde da sua pele.";
+
+    }
+
+    document.getElementById(
+        "tituloDica"
+    ).textContent = titulo;
+
+    document.getElementById(
+        "mensagemDica"
+    ).textContent = mensagem;
+
+}
+
+/* CONSULTAR API METEOROLÓGICA */
+
+async function carregarClima() {
+
+    const botao = document.getElementById("atualizar");
+
+    botao.disabled = true;
+    document.getElementById("localizar").disabled = true;
+    botao.textContent = "Atualizando...";
+
+    atualizarSaudacao();
+
+    try {
+
+        const url =
+            "https://api.met.no/weatherapi/" +
+            "locationforecast/2.0/compact" +
+            "?lat=" + latitude +
+            "&lon=" + longitude;
+
+        const resposta = await fetch(url);
+
+        if (!resposta.ok) {
+
+            throw new Error("Falha na consulta");
+
+        }
+
+        const dados = await resposta.json();
+
+        const previsao =
+            dados.properties.timeseries[0];
+
+        const detalhes =
+            previsao.data.instant.details;
+
+        const temperatura =
+            detalhes.air_temperature;
+
+        const umidade =
+            detalhes.relative_humidity;
+
+        const vento =
+            detalhes.wind_speed * 3.6;
+
+        const codigo =
+            previsao.data.next_1_hours?.summary
+                ?.symbol_code ||
+            previsao.data.next_6_hours?.summary
+                ?.symbol_code ||
+            "";
+
+        const clima = identificarClima(codigo);
+
+        document.getElementById(
+            "temperatura"
+        ).textContent =
+            Math.round(temperatura) + "°C";
+
+        document.getElementById(
+            "umidade"
+        ).textContent =
+            Math.round(umidade) + "%";
+
+        document.getElementById(
+            "vento"
+        ).textContent =
+            Math.round(vento) + " km/h";
+
+        document.getElementById(
+            "icone"
+        ).textContent = clima[0];
+
+        document.getElementById(
+            "condicao"
+        ).textContent = clima[1];
+
+        gerarDica(
+            temperatura,
+            umidade,
+            codigo
+        );
+
+        const horario = new Date().toLocaleTimeString(
+            "pt-BR",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "America/Sao_Paulo"
+            }
+        );
+
+        document.getElementById(
+            "atualizacao"
+        ).textContent =
+            "Consultado às " + horario +
+            " • Previsão MET Norway";
+
+    } catch (erro) {
+
+        document.getElementById(
+            "temperatura"
+        ).textContent = "--°";
+
+        document.getElementById(
+            "umidade"
+        ).textContent = "--%";
+
+        document.getElementById(
+            "vento"
+        ).textContent = "-- km/h";
+
+        document.getElementById(
+            "icone"
+        ).textContent = "🌡️";
+
+        document.getElementById(
+            "condicao"
+        ).textContent =
+            "Clima temporariamente indisponível";
+
+        document.getElementById(
+            "tituloDica"
+        ).textContent =
+            "Cuide de você";
+
+        document.getElementById(
+            "mensagemDica"
+        ).textContent =
+            "Mantenha sua rotina de hidratação " +
+            "e proteção solar diariamente.";
+
+        document.getElementById(
+            "atualizacao"
+        ).textContent =
+            "Não foi possível consultar a previsão.";
+
+    } finally {
+
+        botao.disabled = false;
+        document.getElementById("localizar").disabled = false;
+        botao.textContent = "↻ Atualizar informações";
+
+    }
+
+}
+
+
+const localizar = document.getElementById("localizar");
+const statusLocal = document.getElementById("statusLocal");
+localizar.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+        statusLocal.textContent = "Localização indisponível neste navegador.";
+        return;
+    }
+    localizar.disabled = true;
+    document.getElementById("atualizar").disabled = true;
+    localizar.textContent = "Buscando localização...";
+    statusLocal.textContent = "Autorize o acesso à localização, se solicitado.";
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+        latitude = Number(pos.coords.latitude.toFixed(4));
+        longitude = Number(pos.coords.longitude.toFixed(4));
+        document.getElementById("cidade").textContent = "📍 Sua localização atual";
+        statusLocal.textContent = "Localização atualizada pelo celular.";
+        localizar.textContent = "📍 Atualizar localização";
+        await carregarClima();
+    }, (erro) => {
+        statusLocal.textContent = erro.code === 1 ? "Permissão não concedida. Mantivemos a localização anterior." : "Não foi possível localizar você. Tente novamente.";
+        localizar.disabled = false;
+        document.getElementById("atualizar").disabled = false;
+        localizar.textContent = "📍 Atualizar localização";
+    }, {enableHighAccuracy:false, timeout:15000, maximumAge:0});
+});
+
+/* INICIAR PÁGINA */
+
+document.getElementById(
+    "atualizar"
+).addEventListener("click", carregarClima);
+
+atualizarSaudacao();
+carregarClima();
+
+</script>
+
+</body>
+</html>
